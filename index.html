@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Dasturlashni O‘rgan — Pro Academy</title>
+<style>
+:root{
+  --bg:#080d1b;
+  --surface:rgba(14,22,40,0.85);
+  --surface2:rgba(24,36,61,0.9);
+  --line:rgba(82,110,168,0.42);
+  --txt:#eef3ff;
+  --muted:#a6b6d4;
+  --a:#7c91ff;
+  --b:#37d6b0;
+  --gold:#fbbf24;
+  --shadow:0 18px 50px rgba(0,0,0,0.52);
+  --bg-image:radial-gradient(900px 500px at 5% -10%,#263b70 0,transparent 60%),radial-gradient(700px 450px at 95% 10%,#154745 0,transparent 55%);
+  --bg-dim:0.42;
+  --bg-blur:0px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--txt);
+  font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+.bg-layer{
+  position:fixed;inset:-24px;z-index:-3;
+  background-image:var(--bg-image);
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(var(--bg-blur));
+  transition:background-image .4s ease, filter .2s ease;
+}
+#starCanvas{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .4s ease;
+}
+.bg-overlay{
+  position:fixed;inset:0;z-index:-1;
+  background:rgba(5,9,20,var(--bg-dim));
+  pointer-events:none;
+  transition:background .2s ease;
+}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{
+  cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700;
+  background:linear-gradient(135deg,var(--a),#596ee8);color:white;
+  box-shadow:0 7px 20px rgba(82,104,229,0.28);transition:.2s;
+}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ghost{background:var(--surface2);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+.green{background:linear-gradient(135deg,#38d7ae,#1da98b);color:#04211b;box-shadow:0 7px 20px rgba(55,214,176,0.25)}
+.gold-btn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1100;box-shadow:0 7px 20px rgba(245,158,11,0.28)}
+.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+
+header{
+  position:sticky;top:0;z-index:25;
+  background:rgba(8,13,27,0.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.5px;text-decoration:none;cursor:pointer}
+.logo i{font-style:normal;color:var(--b)}
+
+.nav-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.nav-tab{
+  background:transparent;border:1px solid transparent;box-shadow:none;
+  color:var(--muted);padding:8px 13px;border-radius:11px;font-size:13.5px;font-weight:650;
+}
+.nav-tab:hover{color:white;background:rgba(255,255,255,0.06);transform:none}
+.nav-tab.active{
+  background:linear-gradient(135deg,rgba(124,145,255,0.22),rgba(55,214,176,0.22));
+  border-color:var(--b);color:white;
+}
+
+.navright{display:flex;align-items:center;gap:7px}
+.navright input{
+  max-width:105px;background:var(--surface);color:var(--txt);
+  border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13px;
+}
+
+.page{display:none;padding:34px 0 50px;animation:fadeIn .28s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.hero{padding:26px 0;display:grid;grid-template-columns:1.2fr .85fr;gap:30px;align-items:center}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--b);font-weight:800}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-1.8px;margin:14px 0}
+.grad{background:linear-gradient(90deg,#8ea0ff,#45e0bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:16.5px;max-width:610px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.hero-box,.panel,.course,.lesson,.book-card,.topic-card{
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+}
+.hero-box{padding:24px}
+.box-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.live{font-size:11px;color:var(--b);background:rgba(18,61,55,0.9);padding:5px 10px;border-radius:20px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:rgba(10,17,34,0.75);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat b{display:block;font-size:23px}
+.stat span{color:var(--muted);font-size:12px}
+.xp-bar{height:8px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;margin-top:14px}
+.xp-fill{height:100%;width:15%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s ease}
+
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.section-top h2{font-size:28px;letter-spacing:-.6px;margin:4px 0}
+.sub{color:var(--muted);margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course{padding:20px;transition:.25s;cursor:pointer}
+.course:hover{transform:translateY(-4px);border-color:var(--a)}
+.course .ico{font-size:30px}
+.course h3{margin:9px 0 4px}
+.course p{margin:0;color:var(--muted);min-height:46px}
+.course-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pill{font-size:11px;padding:4px 10px;border-radius:20px;background:rgba(21,58,57,0.85);color:#65e5c4;font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+
+/* C++ To'liq Ma'lumotlar Bazasi (17 mavzu) */
+.cpp-layout{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.cpp-sidebar{
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:20px;padding:12px;
+  max-height:76vh;overflow-y:auto;position:sticky;top:86px;
+}
+.cpp-topic-btn{
+  width:100%;text-align:left;background:transparent;box-shadow:none;
+  border:1px solid transparent;border-radius:11px;padding:9px 12px;
+  color:var(--muted);font-size:13px;font-weight:600;margin-bottom:4px;
+  display:flex;align-items:center;gap:8px;
+}
+.cpp-topic-btn:hover{background:rgba(255,255,255,0.06);color:white;transform:none}
+.cpp-topic-btn.active{background:rgba(55,214,176,0.16);border-color:var(--b);color:white}
+.topic-card{padding:24px}
+.topic-visual{
+  background:linear-gradient(135deg,#091022,#131e38);
+  border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;
+  position:relative;overflow:hidden;
+}
+.visual-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);
+  font-size:12px;color:var(--b);font-weight:700;
+}
+.dots{display:flex;gap:6px}
+.dots span{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cpp-code-view{
+  margin:0;font:13.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#e2e8f0;overflow-x:auto;white-space:pre;
+}
+.kw{color:#7c91ff;font-weight:700}
+.ty{color:#37d6b0;font-weight:700}
+.st{color:#fbbf24}
+.cm{color:#64748b;font-style:italic}
+
+.ref-table{width:100%;border-collapse:collapse;margin-top:12px;overflow:hidden;border-radius:14px}
+.ref-table th,.ref-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.ref-table th{background:rgba(124,145,255,0.14);color:#c7d4ff;font-size:12.5px;text-transform:uppercase}
+.code-pill{
+  display:inline-block;background:#070c17;border:1px solid var(--line);
+  color:#45e0bd;padding:3px 9px;border-radius:7px;font:13px ui-monospace,monospace;font-weight:700;
+}
+.note-banner{
+  margin-top:14px;padding:12px 16px;border-radius:12px;
+  background:rgba(55,214,176,0.1);border-left:4px solid var(--b);color:#dbeafe;font-size:14px;
+}
+
+.books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.book-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.book-badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:8px;background:rgba(251,191,36,0.16);color:#fbbf24;font-weight:700;margin-bottom:8px}
+.book-card h3{margin:4px 0 6px;font-size:17px}
+.book-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+
+/* Video darslar */
+.v-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.v-tab.active{background:linear-gradient(135deg,#38d7ae,#1da98b);color:#04211b;border-color:transparent}
+.v-tab.sariq-active{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1100;border-color:transparent}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lesson{overflow:hidden;display:flex;flex-direction:column}
+.lesson iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#050914}
+.lesson-info{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.lesson-info h3{margin:0 0 4px;font-size:16.5px}
+.lesson-info p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lesson-info a{color:#aebcff;font-weight:700;text-decoration:none;font-size:13.5px}
+.badge-uz{font-size:11px;padding:3px 8px;border-radius:8px;background:rgba(55,214,176,0.16);color:#37d6b0;font-weight:700}
+.badge-sariq{font-size:11px;padding:3px 8px;border-radius:8px;background:rgba(251,191,36,0.18);color:#fbbf24;font-weight:700}
+
+/* Kod laboratoriyasi */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:20px}
+.editorbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.editorbar select{background:rgba(11,19,37,0.9);color:white;border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.editor{
+  width:100%;min-height:330px;resize:vertical;
+  background:rgba(7,12,23,0.94);color:#dce8ff;
+  border:1px solid var(--line);border-radius:13px;padding:15px;
+  font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;
+}
+.preview{width:100%;height:270px;border:0;border-radius:13px;background:white}
+.console-box{
+  margin-top:10px;background:#050914;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;height:115px;overflow-y:auto;
+  font:12px/1.5 ui-monospace,monospace;color:#7ee787;
+}
+.console-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:4px}
+
+/* Test va Sertifikat */
+.quiz-box{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt-label{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;
+  background:rgba(10,17,34,0.7);border:1px solid var(--line);cursor:pointer;transition:.2s;
+}
+.opt-label:hover{border-color:var(--a)}
+.quiz-result{color:var(--b);font-weight:700;margin:0}
+.extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notes-area{
+  width:100%;min-height:180px;background:rgba(7,12,23,0.85);color:#eef3ff;
+  border:1px solid var(--line);border-radius:13px;padding:13px;resize:vertical;
+}
+.cert-preview{
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  border:2px solid #fbbf24;border-radius:16px;padding:20px;text-align:center;
+}
+.cert-preview h3{color:#fbbf24;margin:4px 0;letter-spacing:1px;text-transform:uppercase;font-size:16px}
+.cert-name{font-size:24px;font-weight:900;color:white;margin:10px 0;border-bottom:1px dashed rgba(251,191,36,0.5);display:inline-block;padding:0 18px 4px}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);text-align:center;background:rgba(8,13,27,0.7);backdrop-filter:blur(10px)}
+
+/* Modallar */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.74);backdrop-filter:blur(6px);display:none;place-items:center;z-index:40;padding:16px}
+.modal.open{display:grid}
+.modal-card{
+  width:min(640px,100%);max-height:90vh;overflow-y:auto;
+  padding:24px;background:#10192e;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.65);
+}
+.modal-card input[type="text"],.modal-card input[type="url"]{
+  width:100%;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--line);background:#080f20;color:white;margin:6px 0 12px;
+}
+.bg-cat-title{font-size:12px;color:var(--b);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+.bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bg-preset{
+  height:70px;border-radius:11px;border:2px solid var(--line);
+  cursor:pointer;display:flex;align-items:end;padding:6px 8px;font-size:11px;font-weight:700;
+  text-shadow:0 1px 4px #000;background-size:cover;background-position:center;
+}
+.bg-preset.active{border-color:var(--b);box-shadow:0 0 0 2px rgba(55,214,176,0.45)}
+.slider-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.slider-box{background:#080f20;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.slider-box label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.slider-box input[type="range"]{width:100%;accent-color:var(--b)}
+.upload-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:10px;border-radius:11px;border:1px dashed var(--a);
+  background:rgba(124,145,255,0.1);color:#c5d0ff;cursor:pointer;font-weight:600;margin-top:8px;
+}
+.code-snippet{
+  background:#070c17;border:1px solid var(--line);border-radius:12px;
+  padding:12px;font:12.5px/1.5 ui-monospace,monospace;color:#9ee7d5;
+  overflow-x:auto;white-space:pre-wrap;margin:10px 0;
+}
+
+@media(max-width:860px){
+  .hero,.tools,.extra-grid,.cpp-layout{grid-template-columns:1fr}
+  .cpp-sidebar{position:static;max-height:240px}
+  .cards,.books-grid{grid-template-columns:repeat(2,1fr)}
+  .bg-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 24px)}
+  .navright input{display:none}
+  .cards,.video-grid,.books-grid,.slider-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bg-layer" id="bgLayer"></div>
+<canvas id="starCanvas"></canvas>
+<div class="bg-overlay"></div>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" onclick="showPage('home')">Dasturlashni <i>O‘rgan.</i></a>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="home" onclick="showPage('home')">🏠 Bosh sahifa</button>
+      <button class="nav-tab" data-page="cppdb" onclick="showPage('cppdb')">💻 C++ Qo‘llanma (17)</button>
+      <button class="nav-tab" data-page="books" onclick="showPage('books')">📚 Kitoblar & Kurslar</button>
+      <button class="nav-tab" data-page="videos" onclick="showPage('videos')">🎬 Video darslar</button>
+      <button class="nav-tab" data-page="lab" onclick="showPage('lab')">⚡ Kod laboratoriyasi</button>
+      <button class="nav-tab" data-page="quiz" onclick="showPage('quiz')">🏆 Test & Sertifikat</button>
+    </div>
+    <div class="navright">
+      <button class="ghost sm" onclick="openBgModal()" title="Orqa fonni o‘zgartirish">🎨 Fon</button>
+      <input id="userName" placeholder="Ismingiz" readonly onclick="openLogin()" style="cursor:pointer">
+      <button class="ghost sm" onclick="openLogin()" id="loginBtn">Kirish</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- 1. BOSH SAHIFA -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div>
+        <div class="kicker">O‘zbek tilidagi interaktiv IT akademiya</div>
+        <h1>G‘oyangizni <span class="grad">kodga</span> aylantiring.</h1>
+        <p class="lead">C++ to‘liq o‘zbekcha qo‘llanmasi (17 ta mavzu), elektron kitoblar, Sariq dev video darslari, jonli kod muharriri va milliy orqa fonlar — har biri alohida bo‘limlarda.</p>
+        <div class="actions">
+          <button onclick="showPage('cppdb')">💻 C++ 17 ta mavzuni o‘qish →</button>
+          <button class="gold-btn" onclick="showPage('videos');renderVideos('sariq')">🟡 Sariq Dev darslari</button>
+          <button class="ghost" onclick="openBgModal()">🇺🇿 Milliy fonlarni tanlash</button>
+        </div>
+      </div>
+
+      <div class="hero-box">
+        <div class="box-head">
+          <b>O‘quv paneli</b>
+          <span class="live" id="levelBadge">LVL 1 · 15 XP</span>
+        </div>
+        <div class="stats">
+          <div class="stat" style="cursor:pointer" onclick="showPage('cppdb')"><b>17 mavzu</b><span>C++ To‘liq bazasi →</span></div>
+          <div class="stat" style="cursor:pointer" onclick="showPage('books')"><b>6 kitob + 6 kurs</b><span>Kutubxona →</span></div>
+          <div class="stat" style="cursor:pointer" onclick="showPage('videos')"><b>17 video</b><span>Sariq Dev + UZ/EN →</span></div>
+          <div class="stat" style="cursor:pointer" onclick="showPage('quiz')"><b id="quizScoreStat">0/5</b><span>Test & Sertifikat →</span></div>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        <p class="sub" id="welcome" style="margin-top:14px">Yuqoridagi bo‘limlardan birini tanlab o‘rganishni boshlang.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. C++ TO'LIQ MA'LUMOTLAR BAZASI (17 MAVZU + VIZUAL KOD KARTALARI) -->
+  <div class="page" id="page-cppdb">
+    <div class="section-top">
+      <div>
+        <div class="kicker">C++ Dasturlash Tili Ma’lumotlar Bazasi</div>
+        <h2>17 ta asosiy mavzu (O‘zbek tilida)</h2>
+        <p class="sub">Chap menyudan kerakli mavzuni tanlang — qoidalar jadvali va tayyor kod kartasi ochiladi.</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="ghost sm" onclick="prevCppTopic()">← Oldingi</button>
+        <button class="green sm" onclick="nextCppTopic()">Keyingi mavzu →</button>
+      </div>
+    </div>
+
+    <div class="cpp-layout">
+      <aside class="cpp-sidebar" id="cppSidebar"></aside>
+      <div class="topic-card" id="cppTopicContent"></div>
+    </div>
+  </div>
+
+  <!-- 3. KITOBLAR VA KURSLAR SAHIFASI -->
+  <div class="page" id="page-books">
+    <div class="section-top">
+      <div>
+        <div class="kicker">Kutubxona</div>
+        <h2>Dasturlash uchun elektron kitoblar</h2>
+        <p class="sub">O‘zbek va ingliz tillaridagi eng sara dasturlash kitoblari.</p>
+      </div>
+    </div>
+    <div class="books-grid" id="booksGrid" style="margin-bottom:36px"></div>
+
+    <div class="section-top">
+      <div>
+        <div class="kicker">O‘quv yo‘nalishlari</div>
+        <h2>Amaliy kurslar (bosing)</h2>
+      </div>
+    </div>
+    <div class="cards" id="courseGrid"></div>
+  </div>
+
+  <!-- 4. VIDEO DARSLAR SAHIFASI -->
+  <div class="page" id="page-videos">
+    <div class="section-top">
+      <div>
+        <div class="kicker">Ko‘rib, takrorlab o‘rganing</div>
+        <h2>Video darslar (Sariq Dev & O‘zbekcha)</h2>
+        <p class="sub">Sariq dev Python darslari yoki boshqa o‘zbek/ingliz darslarini tanlang.</p>
+      </div>
+      <div class="v-tabs">
+        <button class="ghost sm v-tab sariq-active" id="tabSariq" onclick="renderVideos('sariq')">🟡 Sariq Dev (6)</button>
+        <button class="ghost sm v-tab" id="tabUz" onclick="renderVideos('uz')">🇺🇿 O‘zbekcha (12)</button>
+        <button class="ghost sm v-tab" id="tabEn" onclick="renderVideos('en')">🌍 Inglizcha (5)</button>
+        <button class="ghost sm v-tab" id="tabAll" onclick="renderVideos('all')">Barchasi (17)</button>
+      </div>
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+
+  <!-- 5. KOD LABORATORIYASI SAHIFASI -->
+  <div class="page" id="page-lab">
+    <div class="section-top">
+      <div>
+        <div class="kicker">O‘zingiz sinab ko‘ring</div>
+        <h2>Kod laboratoriyasi & Konsol</h2>
+        <p class="sub">HTML, CSS va JavaScript yozing — natija va console.log() yon tomonda ko‘rinadi.</p>
+      </div>
+      <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="autoRun" checked> Avto-ishga tushirish
+      </label>
+    </div>
+    <div class="tools">
+      <div class="panel">
+        <div class="editorbar">
+          <b>Kod muharriri</b>
+          <select id="example" onchange="loadExample()">
+            <option value="starter">HTML + Console namuna</option>
+            <option value="card">Profil kartasi</option>
+            <option value="button">Neon tugma</option>
+            <option value="calc">Mini kalkulyator</option>
+            <option value="loop">JS Sikl (Console)</option>
+          </select>
+        </div>
+        <textarea class="editor" id="code" spellcheck="false" aria-label="Code editor" oninput="if(document.getElementById('autoRun').checked)runCode()"></textarea>
+        <div class="actions" style="margin-top:12px">
+          <button onclick="runCode()" class="green sm">▶ Ishga tushirish</button>
+          <button class="ghost sm" onclick="copyCode()">📋 Nusxalash</button>
+          <button class="ghost sm" onclick="downloadCode()">⬇ Yuklab olish</button>
+          <button class="ghost sm" onclick="loadExample()">Tiklash</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="editorbar">
+          <b>Natija oynasi</b>
+          <span class="small">HTML / CSS / JS Live</span>
+        </div>
+        <iframe class="preview" id="output" title="Code output" sandbox="allow-scripts allow-modals"></iframe>
+        <div class="console-box">
+          <div class="console-head">
+            <span>⌨️ JavaScript Console</span>
+            <span style="cursor:pointer;color:#aebcff" onclick="document.getElementById('consoleOut').innerHTML=''">Tozalash</span>
+          </div>
+          <div id="consoleOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TEST VA SERTIFIKAT SAHIFASI -->
+  <div class="page" id="page-quiz">
+    <div class="section-top">
+      <div>
+        <div class="kicker">Bilimingizni tekshiring</div>
+        <h2>Interaktiv test & Sertifikat</h2>
+      </div>
+      <span class="pill" id="quizCounter">Savol 1 / 5</span>
+    </div>
+    <div class="panel quiz-box">
+      <b id="qText" style="font-size:17px"></b>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+        <div style="display:flex;gap:8px">
+          <button class="ghost sm" onclick="nextQuestion()" id="nextQBtn" style="display:none">Keyingi savol →</button>
+          <button onclick="checkAnswer()" id="checkQBtn">Javobni tekshirish</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="extra-grid">
+      <div class="panel">
+        <div class="editorbar">
+          <b>📝 Mening qaydlarim (Avto-saqlanadi)</b>
+          <span class="small" id="noteSavedStatus">Saqlandi ✓</span>
+        </div>
+        <textarea class="notes-area" id="userNotes" placeholder="Muhim teglar va C++ qoidalarini shu yerga yozib boring..." oninput="saveNotes()"></textarea>
+      </div>
+      <div class="panel">
+        <div class="editorbar">
+          <b>🏆 Kurs Sertifikati</b>
+          <span class="small">PNG formatda yuklash</span>
+        </div>
+        <div class="cert-preview">
+          <div style="font-size:11px;color:#94a3b8;letter-spacing:2px">DASTURLASHNI O‘RGAN PRO</div>
+          <h3>Muvaffaqiyat Sertifikati</h3>
+          <div class="cert-name" id="certUserName">Talaba</div>
+          <p class="small" style="margin:6px 0 14px">C++, Python, HTML5, CSS3 va JavaScript asoslari bo‘yicha amaliy kursni muvaffaqiyatli tamomlagani uchun berildi.</p>
+          <button class="gold-btn sm" onclick="downloadCertificate()">⬇ Sertifikatni yuklab olish (PNG)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Dasturlashni O‘rgan PRO · Bilim — kelajak sari eng yaxshi sarmoya.</div>
+</footer>
+
+<!-- Profil Modali -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 style="margin-top:0">Profilga kirish</h2>
+    <p class="sub">Ismingizni kiriting — u sertifikat va o‘quv panelida ko‘rinadi.</p>
+    <input type="text" id="modalName" placeholder="Ismingiz va familiyangiz">
+    <div class="actions">
+      <button onclick="saveLogin()">Saqlash</button>
+      <button class="ghost" onclick="closeModal('loginModal')">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Orqa Fon Studiyasi Modali (Ichki o'rnatilgan 100% ishlaydigan Milliy + HD fonlar) -->
+<div class="modal" id="bgModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">🎨 Orqa fon studiyasi</h2>
+      <button class="ghost sm" onclick="closeModal('bgModal')">✕</button>
+    </div>
+    <p class="sub" style="margin-top:6px">O‘zbekistonning milliy obidalari, naqshlari yoki qurilmangizdagi rasmni tanlang.</p>
+
+    <div class="bg-cat-title">🇺🇿 Milliy obidalar va O‘zbek naqshlari (Oflayn ishlaydi)</div>
+    <div class="bg-grid" id="bgPresetsNational"></div>
+
+    <div class="bg-cat-title">🌌 Zamonaviy Texno fonlar</div>
+    <div class="bg-grid" id="bgPresetsTech"></div>
+
+    <label class="small" style="display:block;margin-top:12px">Rasm havolasi (URL):</label>
+    <div style="display:flex;gap:8px">
+      <input type="url" id="bgUrlInput" placeholder="https://..." style="margin:4px 0">
+      <button class="sm" onclick="applyCustomUrl()" style="margin:4px 0">Qo‘llash</button>
+    </div>
+
+    <label class="upload-btn">
+      📁 Kompyuter / telefondan o‘z rasmingizni yuklash
+      <input type="file" accept="image/*" hidden onchange="uploadBgFile(event)">
+    </label>
+
+    <div class="slider-row">
+      <div class="slider-box">
+        <label><span>Qoraytirish (matn tiniqligi)</span> <b id="dimVal">42%</b></label>
+        <input type="range" id="dimRange" min="10" max="85" value="42" oninput="updateBgEffects()">
+      </div>
+      <div class="slider-box">
+        <label><span>Xiralashtirish (Blur)</span> <b id="blurVal">0px</b></label>
+        <input type="range" id="blurRange" min="0" max="16" value="0" oninput="updateBgEffects()">
+      </div>
+    </div>
+
+    <div class="actions" style="justify-content:space-between">
+      <button class="ghost sm" onclick="resetBg()">Standart fonga qaytish</button>
+      <button class="green sm" onclick="closeModal('bgModal')">Tayyor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Kurs Tafsilotlari Modali -->
+<div class="modal" id="courseModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="cModalTitle" style="margin:0">HTML</h2>
+      <button class="ghost sm" onclick="closeModal('courseModal')">✕</button>
+    </div>
+    <p id="cModalDesc" class="sub" style="margin-top:8px"></p>
+    <ul id="cModalTopics" style="padding-left:20px;color:#dbe6ff;margin:12px 0"></ul>
+    <div class="small">Namuna kod:</div>
+    <pre class="code-snippet" id="cModalCode"></pre>
+    <div class="actions">
+      <button class="green" onclick="tryCourseInLab()">⚡ Laboratoriyada sinash</button>
+      <button class="ghost" onclick="closeModal('courseModal')">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 1. Sahifalarni boshqarish
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+  const tab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
+  if (tab) tab.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// 2. 100% Ishlaydigan Milliy SVG Vektor Fonlar (Internet bloklamaydi, darhol ko'rinadi!)
+function svgUri(svg) {
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}")`;
+}
+
+const nationalBgs = [
+  {
+    name: '🇺🇿 Registon (Samarqand)',
+    css: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071330"/><stop offset="65%" stop-color="#143a66"/><stop offset="100%" stop-color="#1e5f74"/></linearGradient>
+        <radialGradient id="moon" cx="80%" cy="20%" r="25%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/><stop offset="100%" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1280" cy="180" r="220" fill="url(#moon)"/>
+      <circle cx="1280" cy="180" r="46" fill="#fef3c7"/>
+      <!-- Minoralar va Gumbaz -->
+      <rect x="240" y="320" width="55" height="460" rx="8" fill="#0d254c" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="1305" y="320" width="55" height="460" rx="8" fill="#0d254c" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M560 440 Q800 170 1040 440 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="3"/>
+      <rect x="430" y="440" width="740" height="340" fill="#0b1f42" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M680 780 L680 540 Q800 430 920 540 L920 780 Z" fill="#061229" stroke="#fbbf24" stroke-width="3"/>
+      <rect x="0" y="780" width="1600" height="120" fill="#050b1a"/>
+    </svg>`)
+  },
+  {
+    name: '🕌 Xiva (Ichan-Qal’a)',
+    css: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+      <defs>
+        <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sunset)"/>
+      <circle cx="800" cy="480" r="190" fill="#fde047" opacity="0.25"/>
+      <!-- Kalta Minor -->
+      <path d="M670 780 L705 330 L895 330 L930 780 Z" fill="#0e7490" stroke="#5eead4" stroke-width="3"/>
+      <line x1="695" y1="420" x2="905" y2="420" stroke="#fbbf24" stroke-width="8"/>
+      <line x1="688" y1="520" x2="912" y2="520" stroke="#5eead4" stroke-width="6"/>
+      <line x1="680" y1="620" x2="920" y2="620" stroke="#fbbf24" stroke-width="8"/>
+      <path d="M180 780 L180 580 L450 580 L450 780 Z" fill="#451a03"/>
+      <path d="M1150 780 L1150 560 L1450 560 L1450 780 Z" fill="#451a03"/>
+      <rect x="0" y="780" width="1600" height="120" fill="#1c0a00"/>
+    </svg>`)
+  },
+  {
+    name: '🏛️ Buxoro (Minorai Kalon)',
+    css: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+      <defs>
+        <linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d1f"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#bx)"/>
+      <!-- Minorai Kalon -->
+      <path d="M735 790 L762 210 L838 210 L865 790 Z" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
+      <rect x="752" y="165" width="96" height="45" rx="8" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M752 165 Q800 115 848 165 Z" fill="#0284c7"/>
+      <path d="M320 790 Q460 540 600 790 Z" fill="#0369a1" opacity="0.8"/>
+      <path d="M1000 790 Q1140 540 1280 790 Z" fill="#0369a1" opacity="0.8"/>
+      <rect x="0" y="790" width="1600" height="110" fill="#060913"/>
+    </svg>`)
+  },
+  {
+    name: '💠 O‘zbek Milliy Naqshi',
+    css: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+      <rect width="240" height="240" fill="#081226"/>
+      <g fill="none" stroke="#38bdf8" stroke-opacity="0.26" stroke-width="2">
+        <polygon points="120,15 150,90 225,120 150,150 120,225 90,150 15,120 90,90"/>
+        <circle cx="120" cy="120" r="52" stroke="#fbbf24" stroke-opacity="0.28"/>
+        <circle cx="120" cy="120" r="22" stroke="#34d399" stroke-opacity="0.35"/>
+        <rect x="45" y="45" width="150" height="150" transform="rotate(45 120 120)"/>
+      </g>
+    </svg>`),
+    repeat: true
+  }
+];
+
+const techBgs = [
+  { name: 'Standart Tungi', css: 'radial-gradient(900px 500px at 5% -10%,#263b70 0,transparent 60%),radial-gradient(700px 450px at 95% 10%,#154745 0,transparent 55%)' },
+  { name: '✨ Jonli Yulduzlar', css: 'radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%)', stars: true },
+  { name: 'Kiber Panjara', css: 'linear-gradient(rgba(124,145,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(124,145,255,0.1) 1px, transparent 1px), radial-gradient(circle at 50% 0%, #1d2d58, #080d1b)', repeat: true },
+  { name: 'Zumrad Gradient', css: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #1e1b4b 100%)' }
+];
+
+function renderBgPresets() {
+  const savedBg = localStorage.getItem('pro_bg_css') || techBgs[0].css;
+  document.getElementById('bgPresetsNational').innerHTML = nationalBgs.map((t, i) => `
+    <div class="bg-preset ${savedBg === t.css ? 'active' : ''}"
+         style="background-image:${t.css};${t.repeat?'background-size:120px 120px':'background-size:cover'}"
+         onclick="applyBgCss(nationalBgs[${i}].css, false, !!nationalBgs[${i}].repeat)">${t.name}</div>
+  `).join('');
+  document.getElementById('bgPresetsTech').innerHTML = techBgs.map((t, i) => `
+    <div class="bg-preset ${savedBg === t.css ? 'active' : ''}"
+         style="background-image:${t.css};${t.repeat?'background-size:28px 28px':'background-size:cover'}"
+         onclick="applyBgCss(techBgs[${i}].css, !!techBgs[${i}].stars, !!techBgs[${i}].repeat)">${t.name}</div>
+  `).join('');
+}
+
+function applyBgCss(cssValue, isStars = false, isRepeat = false) {
+  const layer = document.getElementById('bgLayer');
+  document.documentElement.style.setProperty('--bg-image', cssValue);
+  layer.style.backgroundRepeat = isRepeat ? 'repeat' : 'no-repeat';
+  layer.style.backgroundSize = isRepeat ? (cssValue.includes('svg') ? '180px 180px' : '28px 28px, 28px 28px, cover') : 'cover';
+  document.getElementById('starCanvas').style.opacity = isStars ? '1' : '0';
+  localStorage.setItem('pro_bg_css', cssValue);
+  localStorage.setItem('pro_bg_stars', isStars ? '1' : '0');
+  localStorage.setItem('pro_bg_repeat', isRepeat ? '1' : '0');
+  renderBgPresets();
+  addXP(5);
+}
+
+function applyCustomUrl() {
+  const url = document.getElementById('bgUrlInput').value.trim();
+  if (!url) return alert('Rasm havolasini kiriting!');
+  applyBgCss(`url("${url.replace(/"/g, '%22')}")`, false, false);
+}
+
+function uploadBgFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { applyBgCss(`url("${ev.target.result}")`, false, false); }
+    catch { alert('Rasm hajmi juda katta, kichikroq rasm tanlang.'); }
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateBgEffects() {
+  const dim = document.getElementById('dimRange').value;
+  const blur = document.getElementById('blurRange').value;
+  document.getElementById('dimVal').textContent = dim + '%';
+  document.getElementById('blurVal').textContent = blur + 'px';
+  document.documentElement.style.setProperty('--bg-dim', (dim / 100).toFixed(2));
+  document.documentElement.style.setProperty('--bg-blur', blur + 'px');
+  localStorage.setItem('pro_bg_dim', dim);
+  localStorage.setItem('pro_bg_blur', blur);
+}
+
+function resetBg() {
+  document.getElementById('dimRange').value = 42;
+  document.getElementById('blurRange').value = 0;
+  updateBgEffects();
+  applyBgCss(techBgs[0].css, false, false);
+}
+
+(function initStars(){
+  const c = document.getElementById('starCanvas'), ctx = c.getContext('2d');
+  let w, h, stars = [];
+  function resize(){
+    w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+    stars = Array.from({length: 95}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.8+0.4, s: Math.random()*0.4+0.15 }));
+  }
+  window.addEventListener('resize', resize); resize();
+  (function draw(){
+    ctx.clearRect(0,0,w,h); ctx.fillStyle = 'rgba(220,235,255,0.85)';
+    stars.forEach(st => { st.y -= st.s; if(st.y < 0){ st.y = h; st.x = Math.random()*w; } ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fill(); });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// 3. C++ TO'LIQ MA'LUMOTLAR BAZASI (Siz yuborgan barcha 17 mavzu)
+const cppTopics = [
+  {
+    num: '01', title: 'O‘zgaruvchilar va ma’lumot turlari',
+    desc: 'C++ tilida har bir o‘zgaruvchi e’lon qilinishidan oldin uning ma’lumot turi (tipi) ko‘rsatilishi shart.',
+    rows: [
+      ['int', 'Butun son', '25'],
+      ['double', 'Kasrli son', '12.5'],
+      ['char', 'Bitta belgi', "'A'"],
+      ['string', 'Matn', '"Salom"'],
+      ['bool', 'Rost yoki yolg‘on', 'true']
+    ],
+    code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int yosh = 20;\n    double narx = 12.5;\n    char harf = 'A';\n    string ism = "Otabek";\n    bool talabami = true;\n\n    cout << ism << " - " << yosh << " yoshda" << endl;\n    return 0;\n}`,
+    note: '<code>string</code> ishlatish uchun <code>#include &lt;string&gt;</code> kutubxonasini ham qo‘shish mumkin.'
+  },
+  {
+    num: '02', title: 'Matematik operatorlar',
+    desc: 'Sonlar ustida arifmetik hisob-kitob amallarini bajarish uchun ishlatiladi.',
+    rows: [
+      ['+', 'Qo‘shish', 'a + b'],
+      ['-', 'Ayirish', 'a - b'],
+      ['*', 'Ko‘paytirish', 'a * b'],
+      ['/', 'Bo‘lish', 'a / b'],
+      ['%', 'Qoldiqli bo‘lish (modul)', '10 % 3  // natija: 1'],
+      ['++ / --', '1 ga oshirish / kamaytirish', 'a++; b--;']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 17, b = 5;\n    cout << "Yig'indi: " << a + b << endl;\n    cout << "Qoldiq: " << a % b << endl; // 2 chiqadi\n    a++;\n    cout << "Oshirilgan a: " << a << endl;\n    return 0;\n}`,
+    note: 'Ikkita butun sonni (<code>int</code>) bo‘lganda kasr qismi tashlab yuboriladi: <code>7 / 2 = 3</code>.'
+  },
+  {
+    num: '03', title: 'Taqqoslash va mantiqiy operatorlar',
+    desc: 'Shartlarni tekshirishda natija sifatida <code>true</code> (1) yoki <code>false</code> (0) qaytaradi.',
+    rows: [
+      ['==  va  !=', 'Tengmi va Teng emasmi', 'x == 5, x != 0'],
+      ['>   va  <', 'Katta va Kichik', 'a > b, a < 10'],
+      ['>=  va  <=', 'Katta yoki teng / Kichik yoki teng', 'yosh >= 18'],
+      ['&&', 'Mantiqiy VA (AND) — ikkalasi ham rost bo‘lsa', 'yosh >= 18 && pasport == true'],
+      ['||', 'Mantiqiy YOKI (OR) — kamida bittasi rost bo‘lsa', 'kun == 6 || kun == 7'],
+      ['!', 'Mantiqiy INKOR (NOT) — teskarisiga aylantiradi', '!tugadi']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int yosh = 19;\n    bool ruxsat = true;\n    if (yosh >= 18 && ruxsat) {\n        cout << "Kirish mumkin!" << endl;\n    }\n    return 0;\n}`,
+    note: 'Tenglikni tekshirishda bitta <code>=</code> emas, ikkita <code>==</code> belgisidan foydalaning!'
+  },
+  {
+    num: '04', title: 'Shart operatorlari: if, else, switch',
+    desc: 'Dasturga qaror qabul qilish va shartga qarab turli yo‘llardan yurish imkonini beradi.',
+    rows: [
+      ['if (shart)', 'Agar shart rost bo‘lsa bajariladi', 'if (ball >= 86) { ... }'],
+      ['else if', 'Oldingi shart yolg‘on bo‘lsa, keyingisini tekshiradi', 'else if (ball >= 71) { ... }'],
+      ['else', 'Barcha shartlar yolg‘on bo‘lsa bajariladi', 'else { cout << "Qayta topshiring"; }'],
+      ['switch (x)', 'Bir nechta aniq qiymatlarni tekshirish', 'case 1: ... break; default: ...']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int kun = 3;\n    switch (kun) {\n        case 1: cout << "Dushanba"; break;\n        case 2: cout << "Seshanba"; break;\n        case 3: cout << "Chorshanba"; break;\n        default: cout << "Boshqa kun";\n    }\n    return 0;\n}`,
+    note: '<code>switch</code> ichida har bir <code>case</code> oxiriga <code>break;</code> yozishni unutmang.'
+  },
+  {
+    num: '05', title: 'Takrorlash operatorlari: sikllar',
+    desc: 'Sikl biror amalni belgilangan shart bajarilguncha qayta-qayta bajaradi.',
+    rows: [
+      ['for', 'Takrorlanishlar soni aniq bo‘lganda', 'for(int i=1; i<=5; i++)'],
+      ['while', 'Shart rost bo‘lib turguncha ishlaydi', 'while(n > 0) { n--; }'],
+      ['do ... while', 'Avval 1 marta bajarib, keyin shartni tekshiradi', 'do { ... } while(x != 0);'],
+      ['break / continue', 'Siklni to‘xtatish / keyingi qadamga o‘tish', 'if(i == 3) continue;']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        cout << i << " - qadam" << endl;\n    }\n    return 0;\n}`,
+    note: 'Shart hech qachon yolg‘on bo‘lmasa, dastur <b>cheksiz siklga</b> tushib qoladi.'
+  },
+  {
+    num: '06', title: 'Massivlar — bir necha qiymatni saqlash',
+    desc: 'Massiv bir xil turdagi bir nechta qiymatni bitta nom ostida xotirada ketma-ket saqlaydi.',
+    rows: [
+      ['int a[5];', '5 ta butun sondan iborat bo‘sh massiv', 'int sonlar[5];'],
+      ['int a[] = {..}', 'Qiymatlar bilan darhol e’lon qilish', 'int b[] = {10, 20, 30};'],
+      ['a[0]', 'Birinchi elementga murojaat (indeks 0 dan boshlanadi)', 'cout << b[0]; // 10']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int baholar[4] = {5, 4, 5, 5};\n    for (int i = 0; i < 4; i++) {\n        cout << baholar[i] << " ";\n    }\n    return 0;\n}`,
+    note: 'C++ da massiv indekslari har doim <b>0</b> dan boshlanadi (oxirgisi <code>n - 1</code>).'
+  },
+  {
+    num: '07', title: 'Funksiyalar (Functions)',
+    desc: 'Funksiya — muayyan vazifani bajaradigan, kerak bo‘lganda qayta-qayta chaqiriladigan kod bloki.',
+    rows: [
+      ['void nom()', 'Qiymat qaytarmaydigan funksiya', 'void salom() { cout << "Hi"; }'],
+      ['int nom(a, b)', 'Hisoblab natija qaytaradigan funksiya', 'int qosh(int a, int b)'],
+      ['return', 'Funksiyadan natijani tashqariga qaytarish', 'return a + b;']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint kvadrat(int x) {\n    return x * x;\n}\n\nint main() {\n    cout << "6 ning kvadrati: " << kvadrat(6) << endl;\n    return 0;\n}`,
+    note: 'Funksiyalar katta dasturni kichik, tushunarli bo‘laklarga ajratishga yordam beradi.'
+  },
+  {
+    num: '08', title: 'string — matnlar bilan ishlash',
+    desc: 'Matnlarni birlashtirish, uzunligini topish va qismlarini olish uchun qulay funksiyalar.',
+    rows: [
+      ['s.length()', 'Matndagi belgilar soni (uzunligi)', 'ism.length()'],
+      ['s1 + s2', 'Ikki matnni birlashtirish (konkatenatsiya)', 'ism + " " + familiya'],
+      ['getline(cin, s)', 'Bo‘sh joyli (probelli) to‘liq gapni o‘qish', 'getline(cin, matn);'],
+      ['s.substr(0, 4)', 'Matndan ma’lum qismni kesib olish', 's.substr(0, 5)']
+    ],
+    code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string ism = "Otabek";\n    string xabar = "Salom, " + ism + "!";\n    cout << xabar << " (Uzunligi: " << xabar.length() << ")";\n    return 0;\n}`,
+    note: 'Oddiy <code>cin &gt;&gt; s</code> faqat birinchi bo‘sh joygacha o‘qiydi, to‘liq gap uchun <code>getline</code> ishlating.'
+  },
+  {
+    num: '09', title: 'vector — o‘lchami o‘zgaradigan massiv',
+    desc: 'Oddiy massivdan farqli ravishda, <code>vector</code> dastur davomida elementlar sonini o‘zgartira oladi.',
+    rows: [
+      ['#include <vector>', 'Vector kutubxonasini ulash', '#include <vector>'],
+      ['vector<int> v;', 'Dinamik butun sonlar ro‘yxati', 'vector<int> v = {1, 2};'],
+      ['v.push_back(x)', 'Oxiriga yangi element qo‘shish', 'v.push_back(99);'],
+      ['v.pop_back()', 'Oxirgi elementni o‘chirish', 'v.pop_back();'],
+      ['v.size()', 'Elementlar sonini bilish', 'cout << v.size();']
+    ],
+    code: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> sonlar = {10, 20};\n    sonlar.push_back(30);\n    sonlar.push_back(40);\n    cout << "Elementlar soni: " << sonlar.size() << endl;\n    return 0;\n}`,
+    note: 'Zamonaviy C++ dasturlashda oddiy massiv o‘rniga ko‘pincha <code>vector</code> ishlatiladi.'
+  },
+  {
+    num: '10', title: 'Ko‘rsatkichlar va havolalar (Pointers & References)',
+    desc: 'Bu mavzu C++ da kompyuter xotirasi (RAM) manzillari bilan to‘g‘ridan-to‘g‘ri ishlash uchun muhim.',
+    rows: [
+      ['&x', 'O‘zgaruvchining xotiradagi manzilini olish', 'cout << &x;'],
+      ['int* ptr', 'Xotira manzilini saqlovchi ko‘rsatkich (pointer)', 'int* ptr = &x;'],
+      ['*ptr', 'Ko‘rsatkich turgan manzildagi qiymatni olish', '*ptr = 50;'],
+      ['int& ref = x', 'Havola (reference) — o‘zgaruvchining ikkinchi nomi', 'ref = 100;']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int son = 10;\n    int* ptr = &son; // xotira manzili\n    *ptr = 25;       // manzil orqali qiymatni o'zgartirish\n    cout << "Yangi qiymat: " << son << endl;\n    return 0;\n}`,
+    note: 'Ko‘rsatkichlar katta ma’lumotlarni nusxalamasdan tezkor uzatish imkonini beradi.'
+  },
+  {
+    num: '11', title: 'struct va class — o‘z ma’lumot turingni yaratish',
+    desc: 'Bir nechta turli ma’lumotlarni bitta obyekt (masalan, Talaba yoki Avtomobil) ostida birlashtiradi.',
+    rows: [
+      ['struct', 'Oddiy ma’lumotlar tuzilmasi (sukut bo‘yicha public)', 'struct Talaba { string ism; int yosh; };'],
+      ['class', 'OOP sinfi — ma’lumot va metodlarni birlashtiradi', 'class Mashina { public: void yur(); };'],
+      ['public / private', 'Tashqaridan kirish ruxsatlarini boshqarish', 'private: int parol;']
+    ],
+    code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Talaba {\n    string ism;\n    int kurs;\n};\n\nint main() {\n    Talaba t1 = {"Otabek", 2};\n    cout << t1.ism << " - " << t1.kurs << "-kurs talabasi";\n    return 0;\n}`,
+    note: '<code>struct</code> va <code>class</code> e’lon qilingandan keyin oxirgi qavsdan so‘ng nuqtali vergul <code>;</code> qo‘yiladi.'
+  },
+  {
+    num: '12', title: 'Foydali standart kutubxonalar',
+    desc: 'Tayyor matematik, algoritmik va ma’lumot tuzilmalari kutubxonalari.',
+    rows: [
+      ['<iostream>', 'Kiritish (cin) va chiqarish (cout)', 'cout << "Salom";'],
+      ['<cmath>', 'Matematik funksiyalar: sqrt, pow, abs, sin', 'sqrt(25), pow(2, 3)'],
+      ['<algorithm>', 'Saralash (sort), qidirish, min/max', 'sort(v.begin(), v.end());'],
+      ['<vector> / <string>', 'Dinamik massiv va matn kutubxonalari', 'vector<int> a;']
+    ],
+    code: `#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    cout << "Ildiz: " << sqrt(64) << endl;   // 8\n    cout << "Daraja: " << pow(2, 5) << endl;  // 32\n    return 0;\n}`,
+    note: 'Barcha standart kutubxonalarni bittada ulash uchun musobaqalarda <code>#include &lt;bits/stdc++.h&gt;</code> ishlatiladi.'
+  },
+  {
+    num: '13', title: 'Masalan, sonlarni saralash (sort)',
+    desc: '<code>&lt;algorithm&gt;</code> kutubxonasidagi <code>sort()</code> funksiyasi sonlarni o‘sish yoki kamayish tartibida saralaydi.',
+    rows: [
+      ['sort(v.begin(), v.end())', 'O‘sish tartibida saralash (kichikdan kattaga)', '1, 2, 5, 9'],
+      ['sort(v.rbegin(), v.rend())', 'Kamayish tartibida saralash (kattadan kichikka)', '9, 5, 2, 1'],
+      ['reverse(v.begin(), v.end())', 'Ro‘yxatni teskari o‘girish', 'reverse(...)']
+    ],
+    code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    vector<int> a = {42, 7, 19, 3, 25};\n    sort(a.begin(), a.end());\n    for (int x : a) cout << x << " "; // 3 7 19 25 42\n    return 0;\n}`,
+    note: '<code>sort()</code> algoritmi juda tezkor ishlaydi — $O(N \\log N)$ murakkablikka ega.'
+  },
+  {
+    num: '14', title: 'Fayllar bilan ishlash (fstream)',
+    desc: 'Dastur natijalarini matnli faylga yozish yoki fayldan o‘qish uchun <code>&lt;fstream&gt;</code> ishlatiladi.',
+    rows: [
+      ['ofstream', 'Faylga ma’lumot yozish (Output File)', 'ofstream out("natija.txt");'],
+      ['ifstream', 'Fayldan ma’lumot o‘qish (Input File)', 'ifstream in("kirish.txt");'],
+      ['f.close()', 'Ish tugagach faylni xavfsiz yopish', 'out.close();']
+    ],
+    code: `#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream fayl("salom.txt");\n    fayl << "Bu ma'lumot faylga yozildi!";\n    fayl.close();\n    cout << "Fayl yaratildi!";\n    return 0;\n}`,
+    note: 'Fayl bilan ishlab bo‘lgach <code>.close()</code> metodini chaqirish ma’lumotlar yo‘qolishining oldini oladi.'
+  },
+  {
+    num: '15', title: 'Xatolarni boshqarish: try, catch, throw',
+    desc: 'Dastur kutilmagan xato (masalan, 0 ga bo‘lish) tufayli to‘xtab qolmasligi uchun ishlatiladi.',
+    rows: [
+      ['try { ... }', 'Xato chiqishi mumkin bo‘lgan kod bloki', 'try { if(b==0) throw ... }'],
+      ['throw', 'Maxsus xatolik xabarini uloqtirish', 'throw "0 ga bolib bolmaydi!";'],
+      ['catch (...)', 'Xatoni ushlab olib chiroyli javob qaytarish', 'catch (const char* msg)']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    try {\n        int b = 0;\n        if (b == 0) throw "Nolga bo'lish mumkin emas!";\n        cout << 10 / b;\n    } catch (const char* xato) {\n        cout << "Xatolik ushlandi: " << xato << endl;\n    }\n    return 0;\n}`,
+    note: '<code>try-catch</code> tizimi foydalanuvchiga tushunarli xabar ko‘rsatish uchun zarur.'
+  },
+  {
+    num: '16', title: 'Yana bilish kerak bo‘lgan C++ kalit so‘zlari',
+    desc: 'C++ tilida maxsus ma’noga ega bo‘lgan muhim xizmatchi so‘zlar (keywords).',
+    rows: [
+      ['const', 'Qiymati hech qachon o‘zgarmaydigan o‘zgarmas', 'const double PI = 3.14;'],
+      ['auto', 'O‘zgaruvchi turini avtomatik aniqlash', 'auto x = 15.5;'],
+      ['namespace', 'Nomlar fazosi (masalan, std)', 'using namespace std;'],
+      ['nullptr', 'Bo‘sh ko‘rsatkich (hech qayerga ishora qilmaydi)', 'int* p = nullptr;'],
+      ['sizeof()', 'Ma’lumot turining xotiradagi bayt hajmi', 'sizeof(int) // 4 bayt']
+    ],
+    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    const double PI = 3.14159;\n    auto matn = "Avto tur";\n    cout << "int hajmi: " << sizeof(int) << " bayt" << endl;\n    return 0;\n}`,
+    note: 'Kalit so‘zlardan o‘zgaruvchi nomi sifatida foydalanib bo‘lmaydi.'
+  },
+  {
+    num: '17', title: 'Kod yozishda ishlatiladigan belgilar',
+    desc: 'C++ sintaksisida eng ko‘p uchraydigan tinish va maxsus belgilar jadvali.',
+    rows: [
+      [';', 'Nuqtali vergul — har bir buyruq (statement) tugashini bildiradi', 'int a = 5;'],
+      ['{  }', 'Jingalak qavslar — funksiya, sikl yoki shart blokining boshi va oxiri', 'if (x > 0) { ... }'],
+      ['<<  va  >>', 'Oqim operatorlari (cout uchun <<, cin uchun >>)', 'cin >> a; cout << a;'],
+      ['//  va  /* */', 'Izoh (kommentariya) — kompilyator bu qatorni o‘qimaydi', '// Bu izoh'],
+      ['#', 'Preprotsessor direktivasi (kutubxona ulash)', '#include <iostream>']
+    ],
+    code: `#include <iostream> // Kutubxona ulash\nusing namespace std;\n\nint main() { // Dastur boshi\n    int son = 10; // Nuqtali vergul shart!\n    cout << "Natija: " << son;\n    return 0;\n} // Dastur oxiri`,
+    note: 'C++ da eng ko‘p uchraydigan xato — qator oxirida <code>;</code> belgisini unutib qoldirishdir.'
+  }
+];
+
+let currentCppIdx = 0;
+function renderCppTopic(idx) {
+  currentCppIdx = idx;
+  const t = cppTopics[idx];
+  document.getElementById('cppSidebar').innerHTML = cppTopics.map((item, i) => `
+    <button class="cpp-topic-btn ${i === idx ? 'active' : ''}" onclick="renderCppTopic(${i})">
+      <span style="color:var(--b)">${item.num}.</span> ${item.title}
+    </button>
+  `).join('');
+
+  document.getElementById('cppTopicContent').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <span class="pill">Mavzu ${t.num} / 17</span>
+      <button class="ghost sm" onclick="copyCppSnippet()">📋 Kodni nusxalash</button>
+    </div>
+    <h2 style="margin:10px 0 6px">${t.num}. ${t.title}</h2>
+    <p class="sub">${t.desc}</p>
+
+    <div style="overflow-x:auto;margin-top:14px">
+      <table class="ref-table">
+        <thead><tr><th>Kod / Operator</th><th>Vazifasi</th><th>Misol</th></tr></thead>
+        <tbody>
+          ${t.rows.map(r => `
+            <tr>
+              <td><span class="code-pill">${r[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span></td>
+              <td>${r[1]}</td>
+              <td><span class="code-pill" style="color:#eef3ff">${r[2].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="topic-visual">
+      <div class="visual-header">
+        <div class="dots"><span style="background:#ef4444"></span><span style="background:#fbbf24"></span><span style="background:#22c55e"></span></div>
+        <span>main.cpp — Namuna dastur</span>
+      </div>
+      <pre class="cpp-code-view" id="activeCppCode">${t.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+    </div>
+
+    <div class="note-banner">${t.note}</div>
+  `;
+  addXP(3);
+}
+
+function copyCppSnippet() {
+  navigator.clipboard.writeText(cppTopics[currentCppIdx].code);
+  alert('C++ kodi nusxalandi!');
+}
+function nextCppTopic() { renderCppTopic((currentCppIdx + 1) % cppTopics.length); }
+function prevCppTopic() { renderCppTopic((currentCppIdx - 1 + cppTopics.length) % cppTopics.length); }
+
+// 4. Kitoblar va Kurslar
+const booksData = [
+  { lang:'🇺🇿 O‘zbekcha', title:'Pythonda Dasturlash Asoslari', author:'Anvar Narzullayev (Sariq Dev)', desc:'O‘zbek tilidagi eng mashhur Python darsligi. Noldan boshlab algoritmlar va OOP gacha sodda tilda tushuntirilgan.', url:'https://python.sariq.dev/' },
+  { lang:'🇺🇿 O‘zbekcha', title:'C++ Dasturlash Tili Qo‘llanmasi', author:'O‘zbekiston IT Hamjamiyati', desc:'O‘zgaruvchilar, shart operatorlari, sikllar, massivlar, vector va fayllar bilan ishlash bo‘yicha qo‘llanma.', url:'https://www.w3schools.com/cpp/' },
+  { lang:'🇺🇿 O‘zbekcha', title:'HTML & CSS Veb-Dasturlash', author:'W3Schools / MDN O‘zbekcha konspekt', desc:'Veb-sahifalar yaratish, teglar, Flexbox, Grid va moslashuvchan dizayn bo‘yicha amaliy kitob.', url:'https://developer.mozilla.org/en-US/docs/Learn' },
+  { lang:'🌍 Inglizcha (Bepul)', title:'Eloquent JavaScript (4-nashr)', author:'Marijn Haverbeke', desc:'JavaScript tilini chuqur o‘rganish, DOM, asinxron dasturlash va Node.js bo‘yicha klassik onlayn kitob.', url:'https://eloquentjavascript.net/' },
+  { lang:'🌍 Inglizcha (Bepul)', title:'Automate the Boring Stuff with Python', author:'Al Sweigart', desc:'Python yordamida kundalik ishlarni, Excel, PDF va veb-sahifalarni avtomatlashtirish kitobi.', url:'https://automatetheboringstuff.com/' },
+  { lang:'🌍 Inglizcha (Bepul)', title:'Think C++ (Computer Science)', author:'Allen B. Downey', desc:'C++ dasturlash mantig‘i va kompyuter fanlari asoslarini o‘rgatuvchi bepul darslik.', url:'https://greenteapress.com/wp/think-cpp/' }
+];
+
+function renderBooks() {
+  document.getElementById('booksGrid').innerHTML = booksData.map(b => `
+    <article class="book-card">
+      <div>
+        <span class="book-badge">${b.lang}</span>
+        <h3>${b.title}</h3>
+        <div class="small" style="margin-bottom:8px;color:#aebcff">Muallif: ${b.author}</div>
+        <p>${b.desc}</p>
+      </div>
+      <a href="${b.url}" target="_blank" rel="noopener"><button class="ghost sm" style="width:100%">📖 Kitobni ochish / O‘qish ↗</button></a>
+    </article>
+  `).join('');
+}
+
+const coursesData = [
+  { id:'html', ico:'🌐', title:'HTML5', level:'01 / 06', desc:'Veb-sahifaning skeleti, semantik teglar, formalar va media elementlari.', topics:['<!DOCTYPE html> va asosiy tuzilma','Sarlavhalar (h1-h6), havolalar va rasmlar','Semantik teglar: header, main, section, footer','Formalar: input, button, select'], sample:`<!doctype html>\n<html><body style="font-family:sans-serif;padding:24px">\n  <h1>Salom, HTML5!</h1>\n  <p>Bu mening semantik veb-sahifam.</p>\n  <button onclick="console.log('Tugma bosildi!')">Konsolga yozish</button>\n</body></html>` },
+  { id:'css', ico:'🎨', title:'CSS3 & Dizayn', level:'02 / 06', desc:'Zamonaviy ranglar, Flexbox, Grid maketlar va Glassmorphism effektlari.', topics:['Ranglar, shriftlar va Gradientlar','Flexbox va CSS Grid joylashuvi','Hover animatsiyalar va Transition','Media Queries (telefonlarga moslashuv)'], sample:`<!doctype html>\n<html><head><style>\nbody{display:grid;place-items:center;height:85vh;background:#0f172a;color:#fff;font-family:sans-serif}\n.box{padding:26px;border-radius:16px;background:linear-gradient(135deg,#6366f1,#14b8a6);box-shadow:0 15px 30px #0006}\n</style></head><body><div class="box"><h2>CSS Grid & Gradient</h2><p>Chiroyli dizayn yaratish oson!</p></div></body></html>` },
+  { id:'js', ico:'⚡', title:'JavaScript', level:'03 / 06', desc:'Saytga jon kiritish, hodisalar (events), DOM boshqaruvi va mantiq.', topics:['O‘zgaruvchilar (let, const) va funksiyalar','DOM elementlarini o‘zgartirish','Tugma bosilishi va hodisalar','LocalStorage bilan ma’lumot saqlash'], sample:`<!doctype html>\n<html><body style="font-family:sans-serif;text-align:center;padding:30px">\n  <h2 id="count">0</h2>\n  <button onclick="let el=document.getElementById('count'); el.textContent++; console.log('Yangi qiymat:', el.textContent)">+1 Qo‘shish</button>\n</body></html>` },
+  { id:'py', ico:'🐍', title:'Python (Sariq Dev)', level:'04 / 06', desc:'Sodda sintaksis, algoritmlar, OOP va Sariq dev darslari asosida.', topics:['O‘zgaruvchilar va ma’lumot turlari (str, int, list)','Shart operatorlari (if / elif / else)','for va while sikllari','Klass va Obyektlar (OOP)'], sample:`<!doctype html>\n<html><body style="font-family:monospace;background:#111;color:#fbbf24;padding:20px">\n<h3># Sariq Dev Python mashqi: for n in range(1, 6)</h3>\n<script>for(let i=1;i<=5;i++){ console.log(i + ' ning kvadrati = ' + i*i); document.write(i + ' ning kvadrati = ' + (i*i) + '<br>'); }<\/script>\n</body></html>` },
+  { id:'cpp', ico:'💻', title:'C++ (17 mavzu)', level:'05 / 06', desc:'Tezkor algoritmlar, vector, pointers, class va fayllar bilan ishlash.', topics:['Ma’lumot turlari: int, double, char, string, bool','Massivlar, vector va sort() saralash','Pointers, References, struct va class','Fayllar (fstream) va try/catch/throw'], sample:`<!doctype html>\n<html><body style="font-family:monospace;background:#0b132b;color:#6fffe9;padding:20px">\n<h3>#include &lt;iostream&gt;<br>#include &lt;string&gt;</h3>\n<p>int main() {<br>&nbsp;&nbsp;int son = 25;<br>&nbsp;&nbsp;std::string matn = "Salom";<br>&nbsp;&nbsp;std::cout &lt;&lt; matn &lt;&lt; " " &lt;&lt; son;<br>}</p>\n</body></html>` },
+  { id:'project', ico:'🚀', title:'Amaliy Loyiha', level:'PROJECT', desc:'O‘rgangan barcha bilimlaringizni birlashtirib mini-ilova yarating.', topics:['Shaxsiy portfolio sahifasi','Interaktiv kalkulyator','Vazifalar ro‘yxati (To-Do App)','GitHub Pages’ga saytni joylash'], sample:`<!doctype html>\n<html><head><style>body{font-family:sans-serif;padding:20px;background:#f8fafc}li{margin:6px 0}</style></head>\n<body><h3>Mening Vazifalarim</h3><input id="t"><button onclick="ul.innerHTML+='<li>'+t.value+'</li>';console.log('Qo‘shildi:',t.value);t.value=''">Qo‘shish</button><ul id="ul"><li>C++ o‘rganish</li></ul></body></html>` }
+];
+
+let selectedCourse = null;
+function renderCourses() {
+  document.getElementById('courseGrid').innerHTML = coursesData.map((c, i) => `
+    <article class="course" onclick="openCourse(${i})">
+      <div class="ico">${c.ico}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="course-foot">
+        <span class="pill">Batafsil →</span>
+        <span class="small">${c.level}</span>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openCourse(idx) {
+  selectedCourse = coursesData[idx];
+  document.getElementById('cModalTitle').textContent = selectedCourse.ico + ' ' + selectedCourse.title;
+  document.getElementById('cModalDesc').textContent = selectedCourse.desc;
+  document.getElementById('cModalTopics').innerHTML = selectedCourse.topics.map(t => `<li>${t}</li>`).join('');
+  document.getElementById('cModalCode').textContent = selectedCourse.sample;
+  document.getElementById('courseModal').classList.add('open');
+  addXP(5);
+}
+
+function tryCourseInLab() {
+  if (!selectedCourse) return;
+  document.getElementById('code').value = selectedCourse.sample;
+  runCode();
+  closeModal('courseModal');
+  showPage('lab');
+}
+
+// 5. Video darslar
+const videoData = [
+  { lang:'uz', author:'sariq', title:'#00 Python Darslari | mohirdev.uz bilan tanishuv', id:'nitlLnbp7ak', desc:'Sariq dev (Anvar Narzullayev) — Python kursiga kirish va rejalar' },
+  { lang:'uz', author:'sariq', title:'#01 Python Darslari | Brauzerda kod yozish (Repl.it)', id:'fTaLQKNuOXU', desc:'Sariq dev — Dastur o‘rnatmasdan brauzerda Python kod yozish' },
+  { lang:'uz', author:'sariq', title:'#02 Python Darslari | Birinchi Dasturimiz', id:'dguiNk8eHPY', desc:'Sariq dev — print() funksiyasi va arifmetik amallar' },
+  { lang:'uz', author:'sariq', title:'#09 Python Darslari | for tsikli bilan tanishamiz', id:'982dbRh0Efg', desc:'Sariq dev — Takrorlanuvchi amallar va for sikli' },
+  { lang:'uz', author:'sariq', title:'#11 Python Darslari | if-elif-else shartlari', id:'PQTJT44_5L8', desc:'Sariq dev — Tarmoqlanuvchi algoritmlar va mantiqiy shartlar' },
+  { lang:'uz', author:'sariq', title:'#28 Python Darslari | Klass va Obyekt (OOP)', id:'Mi0GzaBguEQ', desc:'Sariq dev — Obyektga yo‘naltirilgan dasturlash asoslari' },
+  { lang:'uz', author:'uz', title:'HTML 1-dars: Sarlavha teglari h1–h6 | Frontend kursi 0 dan', id:'V81-iw4lVdk', desc:'Aidevix — O‘zbek tilida HTML asoslari va teglar bilan ishlash' },
+  { lang:'uz', author:'uz', title:'CSS ni o‘rganamiz — 1-qism (O‘zbek tilida)', id:'uUULF8ikQoY', desc:'Saidbek Arislonov — Veb-sahifaga rang va dizayn berish' },
+  { lang:'uz', author:'uz', title:'JavaScript to‘liq amaliy kurs (O‘zbek tilida)', id:'Teng_nQncpg', desc:'Samar Badriddinov — Noldan amaliy loyihalargacha JavaScript' },
+  { lang:'uz', author:'uz', title:'JavaScript 1-dars: Kirish va asoslar (O‘zbek tilida)', id:'zZFXvdQlxco', desc:'Yusuf Tolibov — Boshlovchilar uchun sodda JavaScript darsi' },
+  { lang:'uz', author:'uz', title:'Python dasturlash tili — 1-dastur (O‘zbek tilida)', id:'fj_GLU344bQ', desc:'Botir Ziyatov — Python sintaksisi va birinchi dastur' },
+  { lang:'uz', author:'uz', title:'C++ kursi 0 dan — 1-dars (O‘zbek tilida)', id:'uIugh-JOkeE', desc:'U-ENTER Innovation Center — C++ ga kirish va dasturlash' },
+  { lang:'en', author:'en', title:'HTML Tutorial for Beginners — Crash Course', id:'qz0aGYrrlhU', desc:'Programming with Mosh — HTML asoslari (EN)' },
+  { lang:'en', author:'en', title:'Learn CSS in 20 Minutes', id:'1PnVor36_40', desc:'Web Dev Simplified — Tezkor CSS qo‘llanma (EN)' },
+  { lang:'en', author:'en', title:'JavaScript Tutorial for Beginners', id:'W6NZfCO5SIk', desc:'Programming with Mosh — JavaScript asoslari (EN)' },
+  { lang:'en', author:'en', title:'Python Full Course for Beginners', id:'rfscVS0vtbw', desc:'freeCodeCamp — Python to‘liq kurs (EN)' },
+  { lang:'en', author:'en', title:'C++ Tutorial for Beginners', id:'vLnPwxZdW4Y', desc:'freeCodeCamp — C++ to‘liq kurs (EN)' }
+];
+
+function renderVideos(filter = 'sariq') {
+  ['tabSariq','tabUz','tabEn','tabAll'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.classList.remove('active', 'sariq-active');
+  });
+  if (filter === 'sariq') document.getElementById('tabSariq').classList.add('sariq-active');
+  else if (filter === 'uz') document.getElementById('tabUz').classList.add('active');
+  else if (filter === 'en') document.getElementById('tabEn').classList.add('active');
+  else document.getElementById('tabAll').classList.add('active');
+
+  let list = videoData;
+  if (filter === 'sariq') list = videoData.filter(v => v.author === 'sariq');
+  else if (filter === 'uz') list = videoData.filter(v => v.lang === 'uz');
+  else if (filter === 'en') list = videoData.filter(v => v.lang === 'en');
+
+  document.getElementById('videoGrid').innerHTML = list.map(v => `
+    <article class="lesson">
+      <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div class="lesson-info">
+        <div>
+          <h3>${v.title}</h3>
+          <p>${v.desc}</p>
+        </div>
+        <div class="lesson-foot">
+          ${v.author === 'sariq'
+            ? '<span class="badge-sariq">🟡 Sariq dev</span>'
+            : (v.lang === 'uz' ? '<span class="badge-uz">🇺🇿 O‘zbekcha</span>' : '<span class="badge-uz">🌍 English</span>')}
+          <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube’da ochish ↗</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// 6. Kod Laboratoriyasi
+const examples = {
+  starter: `<!doctype html>\n<html>\n<head><style>\nbody{font-family:Arial;text-align:center;padding:24px;background:#f2f5ff}\nh1{color:#536dfe}\nbutton{padding:11px 16px;border:0;border-radius:9px;background:#536dfe;color:white;cursor:pointer}\n</style></head>\n<body>\n  <h1>Salom, dasturchi!</h1>\n  <p>Tugmani bosing va pastdagi Konsol oynasiga qarang.</p>\n  <button onclick="console.log('Salom! Kod muvaffaqiyatli ishladi ✓')">Konsolga yozish</button>\n  <script>console.log('Sahifa yuklandi!');<\/script>\n</body></html>`,
+  card: `<!doctype html>\n<html><head><style>\nbody{font-family:Arial;background:#edf1ff;display:grid;place-items:center;min-height:85vh}\n.card{background:white;padding:24px;border-radius:18px;text-align:center;box-shadow:0 10px 35px #22335522}\n.avatar{font-size:42px}h2{color:#465fda;margin:8px 0}\n</style></head><body><div class="card"><div class="avatar">👨‍💻</div><h2>Mening profilim</h2><p>Men dasturlashni o‘rganyapman!</p></div></body></html>`,
+  button: `<!doctype html>\n<html><head><style>\nbody{font-family:Arial;display:grid;place-items:center;min-height:85vh;background:#10182b}\nbutton{padding:15px 24px;border:0;border-radius:12px;background:linear-gradient(90deg,#657dff,#37d6b0);color:white;font-size:17px;cursor:pointer;transition:.2s}\nbutton:hover{transform:scale(1.08);box-shadow:0 8px 25px #657dff66}\n</style></head><body><button onclick="this.textContent='Ajoyib! Kod ishladi ✓';console.log('Tugma faollashdi')">Meni bosing</button></body></html>`,
+  calc: `<!doctype html>\n<html><head><style>\nbody{font-family:sans-serif;display:grid;place-items:center;min-height:85vh;background:#0f172a;color:white}\n.box{background:#1e293b;padding:18px;border-radius:14px;text-align:center}\ninput{width:65px;padding:7px;border-radius:8px;border:0;text-align:center}\nbutton{padding:7px 14px;border-radius:8px;border:0;background:#38bdf8;font-weight:bold;cursor:pointer}\n</style></head><body><div class="box"><h3>Mini Kalkulyator</h3>\n<input id="a" type="number" value="12"> + <input id="b" type="number" value="8">\n<button onclick="let s=Number(a.value)+Number(b.value);res.textContent=s;console.log('Natija:',s)">=</button>\n<h2 id="res">20</h2></div></body></html>`,
+  loop: `<!doctype html>\n<html><body style="font-family:sans-serif;padding:20px">\n<h3>JavaScript sikl natijalari konsolda 👇</h3>\n<script>\nfor(let i = 1; i <= 5; i++) {\n  console.log("Qadam #" + i + " -> kvadrat: " + (i * i));\n}\n<\/script>\n</body></html>`
+};
+
+document.getElementById('code').value = examples.starter;
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'lab_log') {
+    const out = document.getElementById('consoleOut');
+    const line = document.createElement('div');
+    line.style.color = e.data.level === 'error' ? '#ff7b7b' : '#7ee787';
+    line.textContent = '> ' + e.data.msg;
+    out.appendChild(line);
+    out.scrollTop = out.scrollHeight;
+  }
+});
+
+function runCode() {
+  document.getElementById('consoleOut').innerHTML = '';
+  const hook = `<script>(function(){const s=(l,a)=>parent.postMessage({type:'lab_log',level:l,msg:Array.from(a).join(' ')},'*');console.log=function(){s('log',arguments)};console.error=function(){s('error',arguments)};window.onerror=function(m){s('error',[m])}})();<\/script>`;
+  document.getElementById('output').srcdoc = hook + document.getElementById('code').value;
+}
+function loadExample() { document.getElementById('code').value = examples[document.getElementById('example').value]; runCode(); }
+function copyCode() { navigator.clipboard.writeText(document.getElementById('code').value); alert('Kod nusxalandi!'); }
+function downloadCode() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([document.getElementById('code').value], {type:'text/html'}));
+  a.download = 'mening_sahifam.html'; a.click(); addXP(15);
+}
+
+// 7. Test, Qaydlar va Sertifikat
+const quizQuestions = [
+  {q:'1. C++ tilida butun sonlarni saqlash uchun qaysi tur ishlatiladi?', opts:['string','int','bool'], ans:1},
+  {q:'2. O‘lchami dinamik o‘zgaradigan massiv C++ da nima deb ataladi?', opts:['vector','char','switch'], ans:0},
+  {q:'3. Xatolarni ushlab qolish uchun qaysi bloklar ishlatiladi?', opts:['if - else','try - catch','for - while'], ans:1},
+  {q:'4. Python’da ekranga matn chiqarish funksiyasi qaysi?', opts:['echo()','print()','console.log()'], ans:1},
+  {q:'5. C++ tilida string turini ishlatish uchun qaysi kutubxona ulanadi?', opts:['#include <string>','#include <math>','#include <css>'], ans:0}
+];
+let curQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const item = quizQuestions[curQ];
+  document.getElementById('quizCounter').textContent = `Savol ${curQ + 1} / ${quizQuestions.length}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('qOpts').innerHTML = item.opts.map((o, i) => `
+    <label class="opt-label"><input type="radio" name="qopt" value="${i}"> <span>${o.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span></label>
+  `).join('');
+  document.getElementById('quizResult').textContent = '';
+  document.getElementById('nextQBtn').style.display = 'none';
+  document.getElementById('checkQBtn').style.display = 'inline-block';
+  answered = false;
+}
+
+function checkAnswer() {
+  if (answered) return;
+  const sel = document.querySelector('input[name="qopt"]:checked');
+  const res = document.getElementById('quizResult');
+  if (!sel) { res.textContent = 'Avval javob variantini tanlang!'; return; }
+  answered = true;
+  if (Number(sel.value) === quizQuestions[curQ].ans) {
+    score++; res.style.color = '#37d6b0'; res.textContent = '✓ To‘g‘ri javob! (+10 XP)'; addXP(10);
+  } else {
+    res.style.color = '#ff7b7b'; res.textContent = '✕ Noto‘g‘ri. To‘g‘ri javob: ' + quizQuestions[curQ].opts[quizQuestions[curQ].ans];
+  }
+  document.getElementById('quizScoreStat').textContent = `${score}/${quizQuestions.length}`;
+  document.getElementById('checkQBtn').style.display = 'none';
+  document.getElementById('nextQBtn').style.display = 'inline-block';
+  document.getElementById('nextQBtn').textContent = curQ < quizQuestions.length - 1 ? 'Keyingi savol →' : 'Testni qayta boshlash ↻';
+}
+
+function nextQuestion() {
+  if (curQ < quizQuestions.length - 1) curQ++;
+  else { curQ = 0; score = 0; }
+  renderQuestion();
+}
+
+function saveNotes() {
+  localStorage.setItem('learn_notes', document.getElementById('userNotes').value);
+  const st = document.getElementById('noteSavedStatus');
+  st.textContent = 'Saqlanmoqda...';
+  setTimeout(() => st.textContent = 'Saqlandi ✓', 400);
+}
+
+function downloadCertificate() {
+  const name = localStorage.getItem('learn_name') || 'Talaba';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1000; canvas.height = 650;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 1000, 650);
+  grad.addColorStop(0, '#090f22'); grad.addColorStop(1, '#172544');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1000, 650);
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 8; ctx.strokeRect(30, 30, 940, 590);
+  ctx.lineWidth = 2; ctx.strokeRect(45, 45, 910, 560);
+  ctx.fillStyle = '#37d6b0'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('DASTURLASHNI O‘RGAN — PRO ACADEMY', 500, 115);
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 48px Georgia'; ctx.fillText('SERTIFIKAT', 500, 185);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '22px Arial'; ctx.fillText('Ushbu sertifikat egasi:', 500, 250);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 46px Arial'; ctx.fillText(name.toUpperCase(), 500, 325);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '21px Arial';
+  ctx.fillText('C++, Python, HTML5, CSS3 va JavaScript asoslari bo‘yicha', 500, 400);
+  ctx.fillText('amaliy mashg‘ulotlarni muvaffaqiyatli tamomlagani uchun taqdim etildi.', 500, 435);
+  ctx.fillStyle = '#37d6b0'; ctx.font = 'bold 18px Arial';
+  ctx.fillText('Sana: ' + new Date().toLocaleDateString('uz-UZ') + '   |   Daraja: ' + document.getElementById('levelBadge').textContent, 500, 535);
+  const link = document.createElement('a');
+  link.download = `Sertifikat_${name.replace(/\s+/g,'_')}.png`;
+  link.href = canvas.toDataURL('image/png'); link.click(); addXP(25);
+}
+
+let xp = Number(localStorage.getItem('learn_xp') || 15);
+function addXP(pts) {
+  xp += pts; localStorage.setItem('learn_xp', xp);
+  const lvl = Math.floor(xp / 100) + 1;
+  document.getElementById('levelBadge').textContent = `LVL ${lvl} · ${xp} XP`;
+  document.getElementById('xpFill').style.width = (xp % 100) + '%';
+}
+
+function openLogin() { document.getElementById('modalName').value = localStorage.getItem('learn_name') || ''; document.getElementById('loginModal').classList.add('open'); }
+function openBgModal() { renderBgPresets(); document.getElementById('bgModal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function saveLogin() {
+  const n = document.getElementById('modalName').value.trim();
+  if (!n) return alert('Ismingizni kiriting');
+  localStorage.setItem('learn_name', n);
+  document.getElementById('userName').value = n;
+  document.getElementById('certUserName').textContent = n;
+  document.getElementById('welcome').textContent = `Xush kelibsiz, ${n}! Yuqoridagi bo‘limlardan birini tanlang.`;
+  document.getElementById('loginBtn').textContent = 'Profil';
+  closeModal('loginModal'); addXP(10);
+}
+
+(function init() {
+  const savedBg = localStorage.getItem('pro_bg_css');
+  const isStars = localStorage.getItem('pro_bg_stars') === '1';
+  const isRepeat = localStorage.getItem('pro_bg_repeat') === '1';
+  if (savedBg) applyBgCss(savedBg, isStars, isRepeat);
+
+  const savedDim = localStorage.getItem('pro_bg_dim');
+  const savedBlur = localStorage.getItem('pro_bg_blur');
+  if (savedDim) document.getElementById('dimRange').value = savedDim;
+  if (savedBlur) document.getElementById('blurRange').value = savedBlur;
+  updateBgEffects();
+
+  const oldName = localStorage.getItem('learn_name');
+  if (oldName) {
+    document.getElementById('userName').value = oldName;
+    document.getElementById('certUserName').textContent = oldName;
+    document.getElementById('welcome').textContent = `Xush kelibsiz, ${oldName}! Yuqoridagi bo‘limlardan birini tanlang.`;
+    document.getElementById('loginBtn').textContent = 'Profil';
+  }
+  const savedNotes = localStorage.getItem('learn_notes');
+  if (savedNotes) document.getElementById('userNotes').value = savedNotes;
+
+  addXP(0);
+  renderCppTopic(0);
+  renderBooks();
+  renderCourses();
+  renderVideos('sariq');
+  renderQuestion();
+  runCode();
+})();
+</script>
+</body>
+</html>
